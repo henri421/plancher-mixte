@@ -27,3 +27,9 @@ export {
   verifierEls,
   type ResultatEls,
 } from './els';
+
+export {
+  phaseConstruction,
+  momentPlastiqueSousTranchant,
+  type ResultatConstruction,
+} from './construction';

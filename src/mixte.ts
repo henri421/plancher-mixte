@@ -8,16 +8,17 @@
  * Perimetre (etape 17, E1 a E3) : profil en I lamine du catalogue
  * (sections-ec3), dalle pleine ou sur bac collaborant, goujons a tete, charge
  * uniforme, connexion partielle lineaire, cisaillement longitudinal de la
- * dalle. Pas de phase de construction, pas d'interaction M-V.
+ * dalle. Phase de construction et interaction M-V : src/construction.ts ;
+ * ELS : src/els.ts.
  */
 
 import { ec3Recommande, materiau, profilCatalogue, proprietes, type Nuance } from 'sections-ec3';
 import { ec2Recommended } from 'beton-ec2';
 
-const MM_PAR_M = 1000;
-const N_PAR_KN = 1000;
+export const MM_PAR_M = 1000;
+export const N_PAR_KN = 1000;
 /** N.mm vers kN.m. */
-const N_MM_PAR_KNM = 1e6;
+export const N_MM_PAR_KNM = 1e6;
 /** Limite d'elasticite de reference de la formule du degre minimal (MPa). */
 const FY_REFERENCE_ETA_MIN = 355;
 
@@ -112,7 +113,7 @@ export interface ResultatCisaillement {
   AsfSurSf: number;
 }
 
-function exigerPositif(valeur: number, nom: string, unite: string): number {
+export function exigerPositif(valeur: number, nom: string, unite: string): number {
   if (!Number.isFinite(valeur) || valeur <= 0) {
     throw new Error(`${nom} doit être un nombre strictement positif (${unite}).`);
   }
@@ -120,7 +121,7 @@ function exigerPositif(valeur: number, nom: string, unite: string): number {
 }
 
 /** Caracteristiques de l'acier : profil du catalogue, A, W_pl, f_y et f_yd. */
-function acier(d: DonneesPoutreMixte) {
+export function acier(d: DonneesPoutreMixte) {
   const profil = profilCatalogue(d.profil);
   const prop = proprietes(profil);
   const mat = materiau(d.nuance, profil);
