@@ -137,7 +137,7 @@ function acier(d: DonneesPoutreMixte) {
 }
 
 /** Resistance de calcul du beton f_cd = f_ck / gamma_c (MPa) et module secant E_cm (MPa). */
-function beton(d: DonneesPoutreMixte) {
+export function beton(d: DonneesPoutreMixte) {
   const fck = exigerPositif(d.fck, 'La résistance f_ck', 'MPa');
   return {
     fck,

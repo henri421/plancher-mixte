@@ -20,3 +20,10 @@ export {
   type ResultatMomentResistant,
   type ValeurSourcee,
 } from './mixte';
+
+export {
+  coefficientEquivalence,
+  inertieHomogeneisee,
+  verifierEls,
+  type ResultatEls,
+} from './els';
