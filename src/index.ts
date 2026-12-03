@@ -7,6 +7,7 @@ export {
   largeurEfficace,
   momentPlastique,
   tranchantPlastique,
+  aireCisaillement,
   reductionBac,
   resistanceGoujon,
   degreMinimal,
@@ -33,3 +34,10 @@ export {
   momentPlastiqueSousTranchant,
   type ResultatConstruction,
 } from './construction';
+
+export {
+  CONSTANTES_PLANCHER,
+  verifierPlancher,
+  type ChargesPlancher,
+  type ResultatPlancher,
+} from './verification';

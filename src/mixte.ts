@@ -33,21 +33,21 @@ export interface ValeurSourcee {
  * parametre national changerait ici, avec sa source.
  */
 export const COEFFICIENTS = {
-  gammaC: { valeur: ec2Recommended().gammaC, source: 'EN 1992-1-1 §2.4.2.4, tableau 2.1N (via beton-ec2)' },
-  gammaS: { valeur: ec2Recommended().gammaS ?? 1.15, source: 'EN 1992-1-1 §2.4.2.4, tableau 2.1N (via beton-ec2)' },
+  gammaC: { valeur: ec2Recommended().gammaC, source: 'EN 1992-1-1 §2.4.2.4, tableau 2.1N' },
+  gammaS: { valeur: ec2Recommended().gammaS ?? 1.15, source: 'EN 1992-1-1 §2.4.2.4, tableau 2.1N' },
   gammaM0: ec3Recommande().gamma_M0,
-  gammaV: { valeur: 1.25, source: 'EN 1994-1-1 §6.6.3.1, valeur recommandee de gamma_v' },
-  alphaCompression: { valeur: 0.85, source: 'EN 1994-1-1 §6.2.1.2, bloc de compression 0,85 f_cd dans le beton' },
-  kAcier: { valeur: 0.8, source: 'EN 1994-1-1 §6.6.3.1, resistance du goujon dans l acier (0,8 f_u)' },
-  kBeton: { valeur: 0.29, source: 'EN 1994-1-1 §6.6.3.1, resistance du goujon dans le beton (0,29)' },
-  etaVpl: { valeur: 1.0, source: 'EN 1993-1-1 §6.2.6(3), eta = 1,0 pour l aire de cisaillement minimale' },
-  connexionMini: { valeur: 0.4, source: 'EN 1994-1-1 §6.6.1.2, degre de connexion minimal absolu' },
-  kt0: { valeur: 0.7, source: 'EN 1994-1-1 §6.6.4.2(1), coefficient k_t pour nervures perpendiculaires a la poutre' },
-  ktMaxNr1ToleFine: { valeur: 0.85, source: 'EN 1994-1-1 tableau 6.2, goujons soudes a travers la tole, d <= 20 mm : n_r = 1, t <= 1,0 mm' },
-  ktMaxNr1ToleEpaisse: { valeur: 1.0, source: 'EN 1994-1-1 tableau 6.2, goujons soudes a travers la tole, d <= 20 mm : n_r = 1, t > 1,0 mm' },
-  ktMaxNr2ToleFine: { valeur: 0.7, source: 'EN 1994-1-1 tableau 6.2, goujons soudes a travers la tole, d <= 20 mm : n_r = 2, t <= 1,0 mm' },
-  ktMaxNr2ToleEpaisse: { valeur: 0.8, source: 'EN 1994-1-1 tableau 6.2, goujons soudes a travers la tole, d <= 20 mm : n_r = 2, t > 1,0 mm' },
-  modeleTreillis: { valeur: 1, source: 'EN 1994-1-1 §6.6.6.2, modele de treillis (renvoi a EN 1992-1-1 §6.2.4)' },
+  gammaV: { valeur: 1.25, source: 'EN 1994-1-1 §6.6.3.1, valeur recommandée de γ_V' },
+  alphaCompression: { valeur: 0.85, source: 'EN 1994-1-1 §6.2.1.2, bloc de compression 0,85 f_cd dans le béton' },
+  kAcier: { valeur: 0.8, source: 'EN 1994-1-1 §6.6.3.1, résistance du goujon dans l’acier (0,8 f_u)' },
+  kBeton: { valeur: 0.29, source: 'EN 1994-1-1 §6.6.3.1, résistance du goujon dans le béton (0,29)' },
+  etaVpl: { valeur: 1.0, source: 'EN 1993-1-1 §6.2.6(3), η = 1 pour l’aire de cisaillement minimale' },
+  connexionMini: { valeur: 0.4, source: 'EN 1994-1-1 §6.6.1.2, degré de connexion minimal absolu' },
+  kt0: { valeur: 0.7, source: 'EN 1994-1-1 §6.6.4.2(1), coefficient k_t pour nervures perpendiculaires à la poutre' },
+  ktMaxNr1ToleFine: { valeur: 0.85, source: 'EN 1994-1-1 tableau 6.2, goujons soudés à travers la tôle, d ≤ 20 mm : n_r = 1, t ≤ 1 mm' },
+  ktMaxNr1ToleEpaisse: { valeur: 1.0, source: 'EN 1994-1-1 tableau 6.2, goujons soudés à travers la tôle, d ≤ 20 mm : n_r = 1, t > 1 mm' },
+  ktMaxNr2ToleFine: { valeur: 0.7, source: 'EN 1994-1-1 tableau 6.2, goujons soudés à travers la tôle, d ≤ 20 mm : n_r = 2, t ≤ 1 mm' },
+  ktMaxNr2ToleEpaisse: { valeur: 0.8, source: 'EN 1994-1-1 tableau 6.2, goujons soudés à travers la tôle, d ≤ 20 mm : n_r = 2, t > 1 mm' },
+  modeleTreillis: { valeur: 1, source: 'EN 1994-1-1 §6.6.6.2, modèle de treillis (renvoi à l’EN 1992-1-1 §6.2.4)' },
   nu: { valeur: 0.6, source: 'EN 1992-1-1 §6.2.2(6), nu = 0,6 (1 - f_ck/250)' },
 } as const;
 
@@ -239,19 +239,24 @@ export function momentPlastique(d: DonneesPoutreMixte, Nc?: number): ResultatMom
  * EN 1993-1-1 §6.2.6(3), minore par eta h_w t_w. Acier seul : la dalle ne
  * participe pas au cisaillement plastique.
  */
-export function tranchantPlastique(d: DonneesPoutreMixte): number {
+/** Aire de cisaillement A_v (mm²) et f_yd (MPa) du profil, EN 1993-1-1 §6.2.6(3) a) : les termes de V_pl,Rd. */
+export function aireCisaillement(d: DonneesPoutreMixte): { Av: number; fyd: number } {
   const a = acier(d);
   const { h, b, tw, tf, r } = a.profil;
   const hw = h - 2 * tf;
-  const Av = Math.max(a.A - 2 * b * tf + (tw + 2 * r) * tf, COEFFICIENTS.etaVpl.valeur * hw * tw);
-  return (Av * a.fyd) / Math.sqrt(3) / N_PAR_KN;
+  return { Av: Math.max(a.A - 2 * b * tf + (tw + 2 * r) * tf, COEFFICIENTS.etaVpl.valeur * hw * tw), fyd: a.fyd };
+}
+
+export function tranchantPlastique(d: DonneesPoutreMixte): number {
+  const { Av, fyd } = aireCisaillement(d);
+  return (Av * fyd) / Math.sqrt(3) / N_PAR_KN;
 }
 
 /**
  * Reduction k_t de la resistance des goujons pour une dalle sur bac
  * collaborant a nervures perpendiculaires a la poutre, EN 1994-1-1 §6.6.4.2 :
  * k_t = k_t0 / sqrt(n_r) x (b_0/h_p) x (h_sc/h_p - 1), plafonne par k_t,max
- * (EN 1994-1-1 tableau 6.2, goujons soudes a travers la tole, d <= 20 mm).
+ * (EN 1994-1-1 tableau 6.2, goujons soudés à travers la tôle, d ≤ 20 mm).
  * Dalle pleine : k_t = 1. Les domaines de validite de la formule (n_r, h_p,
  * b_0, d, h_sc) sont verifies et rejetes par une Error si necessaire.
  */

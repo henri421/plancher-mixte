@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icone-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poutre mixte — acier-béton (EN 1994-1-1)</title>
+    <meta
+      name="description"
+      content="Poutre mixte acier-béton isostatique, dalle pleine ou sur bac : largeur efficace, connexion partielle, cisaillement longitudinal, phase de construction et ELS selon l’Eurocode 4."
+    />
+    <meta name="theme-color" content="#f7f7f6" />
+  </head>
+  <body>
+    <div class="barre">
+      <div class="barre-corps">
+        <span class="barre-nom">webaedificium</span>
+        <div class="barre-actions">
+          <a class="barre-lien" href="https://henri421.github.io/WebAedificium/" target="_blank" rel="noopener">Suite</a>
+          <a class="barre-langue" href="en/" lang="en" hreflang="en">EN</a>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <h1>Poutre mixte</h1>
+      <p class="sous-titre">
+        Poutre mixte acier-béton isostatique, dalle pleine ou sur bac collaborant, connexion partielle par goujons à tête : largeur efficace, moment plastique, cisaillement longitudinal, phase de construction et ELS (EN 1994-1-1).
+      </p>
+      <p class="avertissement">
+        Non traités : connexion non linéaire, poutre non isostatique, ferraillage de la dalle, poinçonnement, vibrations. La valeur admissible de flèche est celle du projet.
+      </p>
+    </header>
+
+    <main>
+      <section id="saisie" aria-label="Saisie">
+        <form id="formulaire" autocomplete="off" novalidate>
+          <p data-role="erreur" class="erreur" role="alert" hidden></p>
+
+          <fieldset>
+            <legend>Poutre et dalle</legend>
+            <label class="ligne"><span data-aide="profil">Profil (IPE, HEA, HEB…)</span><input type="text" list="profils" data-champ="profil" /></label>
+            <datalist id="profils"></datalist>
+            <label class="ligne"><span data-aide="nuance">Nuance</span>
+              <select data-champ="nuance">
+                <option value="S235">S235</option>
+                <option value="S275">S275</option>
+                <option value="S355">S355</option>
+                <option value="S420">S420</option>
+                <option value="S460">S460</option>
+              </select>
+            </label>
+            <label class="ligne"><span data-aide="portee">Portée L (m)</span><input type="text" inputmode="decimal" data-champ="portee" /></label>
+            <label class="ligne"><span data-aide="entraxe">Entraxe e (m)</span><input type="text" inputmode="decimal" data-champ="entraxe" /></label>
+            <label class="ligne"><span data-aide="typeDalle">Type de dalle</span>
+              <select data-champ="typeDalle">
+                <option value="pleine">Dalle pleine</option>
+                <option value="bac">Sur bac collaborant</option>
+              </select>
+            </label>
+            <label class="ligne"><span data-aide="hc">h<sub>c</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="hc" /></label>
+            <div data-si-bac>
+              <label class="ligne"><span data-aide="hp">h<sub>p</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="hp" /></label>
+              <label class="ligne"><span data-aide="b0">b<sub>0</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="b0" /></label>
+              <label class="ligne"><span data-aide="t">t (mm)</span><input type="text" inputmode="decimal" data-champ="t" /></label>
+              <label class="ligne"><span data-aide="nr">n<sub>r</sub> (goujons par nervure)</span><input type="text" inputmode="decimal" data-champ="nr" /></label>
+            </div>
+            <p class="source">Dalle pleine : h<sub>c</sub> seul. Bac : h<sub>c</sub> au-dessus des nervures, h<sub>p</sub> hauteur des nervures, b<sub>0</sub> largeur moyenne, t épaisseur de tôle, n<sub>r</sub> goujons par nervure.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Béton et goujons</legend>
+            <label class="ligne"><span data-aide="fck">f<sub>ck</sub> du béton (MPa)</span><input type="text" inputmode="decimal" data-champ="fck" /></label>
+            <label class="ligne"><span data-aide="d">Diamètre du goujon d (mm)</span><input type="text" inputmode="decimal" data-champ="d" /></label>
+            <label class="ligne"><span data-aide="hsc">Hauteur du goujon h<sub>sc</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="hsc" /></label>
+            <label class="ligne"><span data-aide="fu">f<sub>u</sub> du goujon (MPa)</span><input type="text" inputmode="decimal" data-champ="fu" /></label>
+            <label class="ligne"><span data-aide="nDemiPortee">Goujons par demi-portée</span><input type="text" inputmode="decimal" data-champ="nDemiPortee" /></label>
+            <p class="source">Largeur efficace b<sub>eff</sub> = 2 b<sub>e1</sub>, b<sub>e1</sub> = min(L/8 ; e/2) (EN 1994-1-1, 5.4.1.2), calculée par le noyau.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Charges</legend>
+            <label class="ligne"><span data-aide="gDalle">Poids de la dalle (kPa)</span><input type="text" inputmode="decimal" data-champ="gDalle" /></label>
+            <label class="ligne"><span data-aide="gFinitions">Charges permanentes (kPa)</span><input type="text" inputmode="decimal" data-champ="gFinitions" /></label>
+            <label class="ligne"><span data-aide="q">Exploitation q (kPa)</span><input type="text" inputmode="decimal" data-champ="q" /></label>
+            <label class="ligne"><span data-aide="qConstruction">Charge de construction (kPa)</span><input type="text" inputmode="decimal" data-champ="qConstruction" /></label>
+            <label class="ligne"><span data-aide="phi">Fluage φ</span><input type="text" inputmode="decimal" data-champ="phi" /></label>
+            <p class="source">Charges surfaciques, converties en charges linéiques par l’entraxe. Combinaison ELU : γ<sub>G</sub> = 1,35 et γ<sub>Q</sub> = 1,5 (EN 1990, tableau A1.2(B)).</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Construction</legend>
+            <label class="coche"><input type="checkbox" data-champ="etaye" /> <span data-aide="etaye">Construction étayée</span></label>
+            <label class="coche" data-si-llt><input type="checkbox" data-champ="maintenu" /> <span data-aide="maintenu">Semelle supérieure maintenue pendant le bétonnage</span></label>
+            <label class="ligne" data-si-llt><span data-aide="LLT">Distance entre maintiens L<sub>LT</sub> (m)</span><input type="text" inputmode="decimal" data-champ="LLT" placeholder="portée" /></label>
+            <p class="source">Non étayée : l’acier seul reprend le béton frais (1,35 g<sub>A</sub> + 1,5 q<sub>c</sub>). Étayée : pas de phase acier seul.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Cartouche</legend>
+            <label class="ligne"><span>Projet</span><input type="text" data-role="projet" /></label>
+            <label class="ligne"><span>Élément</span><input type="text" data-role="element" /></label>
+          </fieldset>
+        </form>
+      </section>
+
+      <section id="resultat" aria-label="Résultats">
+        <div class="sorties">
+          <b>Sorties</b>
+          <div class="boutons">
+            <button type="button" class="principal" data-action="exporter-note-pdf">Note de calcul (PDF)</button>
+            <button type="button" data-action="exporter-note">Note de calcul (HTML)</button>
+            <button type="button" data-action="exporter-coupe">Coupe (SVG)</button>
+            <button type="button" data-action="exporter-excel">Classeur (Excel)</button>
+            <button type="button" data-action="exporter-resultats">Résultats (CSV)</button>
+            <button type="button" data-action="enregistrer">Saisie (JSON)</button>
+            <button type="button" data-action="reinitialiser">Réinitialiser</button>
+            <label class="bouton-fichier">
+              Ouvrir…
+              <input type="file" accept="application/json,.json" data-role="ouvrir" hidden />
+            </label>
+          </div>
+          <p class="source">La note commune de la suite : données, coupe, coefficients avec leurs sources, étapes de calcul et verdicts. Imprimable en PDF.</p>
+        </div>
+
+        <div class="visuels" aria-label="Coupe">
+          <div class="outils"><span class="titre">Coupe</span></div>
+          <div class="dessin" data-role="coupe"></div>
+          <div class="legende"><span>Coupe transversale : dalle en haut, profil en I dessous.</span><span>Axe plastique en pointillés rouges.</span></div>
+        </div>
+
+        <div data-role="verdicts"></div>
+        <div data-role="volets"></div>
+      </section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

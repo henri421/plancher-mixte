@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../icone-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Composite beam — steel-concrete (EN 1994-1-1)</title>
+    <meta
+      name="description"
+      content="Simply supported steel-concrete composite beam, solid or profiled-sheeting slab: effective width, plastic moment, partial shear connection, longitudinal shear, construction stage and SLS to Eurocode 4."
+    />
+    <meta name="theme-color" content="#f7f7f6" />
+  </head>
+  <body>
+    <div class="barre">
+      <div class="barre-corps">
+        <span class="barre-nom">webaedificium</span>
+        <div class="barre-actions">
+          <a class="barre-lien" href="https://henri421.github.io/WebAedificium/" target="_blank" rel="noopener">Suite</a>
+          <a class="barre-langue" href="../" lang="fr" hreflang="fr">FR</a>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <h1>Composite beam</h1>
+      <p class="sous-titre">
+        Simply supported steel-concrete composite beam, solid or profiled-sheeting slab, partial connection with headed studs: effective width, plastic moment, longitudinal shear, construction stage and SLS (EN 1994-1-1).
+      </p>
+      <p class="avertissement">
+        Not covered: non-linear connection, non-isostatic beam, slab reinforcement, punching, vibrations. The allowable deflection is set by the project.
+      </p>
+    </header>
+
+    <main>
+      <section id="saisie" aria-label="Input">
+        <form id="formulaire" autocomplete="off" novalidate>
+          <p data-role="erreur" class="erreur" role="alert" hidden></p>
+
+          <fieldset>
+            <legend>Beam and slab</legend>
+            <label class="ligne"><span data-aide="profil">Section (IPE, HEA, HEB…)</span><input type="text" list="profils" data-champ="profil" /></label>
+            <datalist id="profils"></datalist>
+            <label class="ligne"><span data-aide="nuance">Grade</span>
+              <select data-champ="nuance">
+                <option value="S235">S235</option>
+                <option value="S275">S275</option>
+                <option value="S355">S355</option>
+                <option value="S420">S420</option>
+                <option value="S460">S460</option>
+              </select>
+            </label>
+            <label class="ligne"><span data-aide="portee">Span L (m)</span><input type="text" inputmode="decimal" data-champ="portee" /></label>
+            <label class="ligne"><span data-aide="entraxe">Spacing e (m)</span><input type="text" inputmode="decimal" data-champ="entraxe" /></label>
+            <label class="ligne"><span data-aide="typeDalle">Slab type</span>
+              <select data-champ="typeDalle">
+                <option value="pleine">Solid slab</option>
+                <option value="bac">On profiled sheeting</option>
+              </select>
+            </label>
+            <label class="ligne"><span data-aide="hc">h<sub>c</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="hc" /></label>
+            <div data-si-bac>
+              <label class="ligne"><span data-aide="hp">h<sub>p</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="hp" /></label>
+              <label class="ligne"><span data-aide="b0">b<sub>0</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="b0" /></label>
+              <label class="ligne"><span data-aide="t">t (mm)</span><input type="text" inputmode="decimal" data-champ="t" /></label>
+              <label class="ligne"><span data-aide="nr">n<sub>r</sub> (studs per rib)</span><input type="text" inputmode="decimal" data-champ="nr" /></label>
+            </div>
+            <p class="source">Solid slab: h<sub>c</sub> only. Sheeting: h<sub>c</sub> above the ribs, h<sub>p</sub> rib height, b<sub>0</sub> average rib width, t sheet thickness, n<sub>r</sub> studs per rib.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Concrete and studs</legend>
+            <label class="ligne"><span data-aide="fck">f<sub>ck</sub> of concrete (MPa)</span><input type="text" inputmode="decimal" data-champ="fck" /></label>
+            <label class="ligne"><span data-aide="d">Stud diameter d (mm)</span><input type="text" inputmode="decimal" data-champ="d" /></label>
+            <label class="ligne"><span data-aide="hsc">Stud height h<sub>sc</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="hsc" /></label>
+            <label class="ligne"><span data-aide="fu">Stud f<sub>u</sub> (MPa)</span><input type="text" inputmode="decimal" data-champ="fu" /></label>
+            <label class="ligne"><span data-aide="nDemiPortee">Studs per half-span</span><input type="text" inputmode="decimal" data-champ="nDemiPortee" /></label>
+            <p class="source">Effective width b<sub>eff</sub> = 2 b<sub>e1</sub>, b<sub>e1</sub> = min(L/8 ; e/2) (EN 1994-1-1, 5.4.1.2), computed by the core.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Loads</legend>
+            <label class="ligne"><span data-aide="gDalle">Slab self-weight (kPa)</span><input type="text" inputmode="decimal" data-champ="gDalle" /></label>
+            <label class="ligne"><span data-aide="gFinitions">Superimposed dead load (kPa)</span><input type="text" inputmode="decimal" data-champ="gFinitions" /></label>
+            <label class="ligne"><span data-aide="q">Imposed load q (kPa)</span><input type="text" inputmode="decimal" data-champ="q" /></label>
+            <label class="ligne"><span data-aide="qConstruction">Construction load (kPa)</span><input type="text" inputmode="decimal" data-champ="qConstruction" /></label>
+            <label class="ligne"><span data-aide="phi">Creep φ</span><input type="text" inputmode="decimal" data-champ="phi" /></label>
+            <p class="source">Surface loads, converted to line loads by the spacing. ULS: γ<sub>G</sub> = 1.35 and γ<sub>Q</sub> = 1.5 (EN 1990, table A1.2(B)).</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Construction</legend>
+            <label class="coche"><input type="checkbox" data-champ="etaye" /> <span data-aide="etaye">Propped construction</span></label>
+            <label class="coche" data-si-llt><input type="checkbox" data-champ="maintenu" /> <span data-aide="maintenu">Top flange restrained during casting</span></label>
+            <label class="ligne" data-si-llt><span data-aide="LLT">Lateral restraint spacing L<sub>LT</sub> (m)</span><input type="text" inputmode="decimal" data-champ="LLT" placeholder="span" /></label>
+            <p class="source">Unpropped: the steel section alone carries the fresh concrete (1.35 g<sub>A</sub> + 1.5 q<sub>c</sub>). Propped: no steel-alone stage.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Cover sheet</legend>
+            <label class="ligne"><span>Project</span><input type="text" data-role="projet" /></label>
+            <label class="ligne"><span>Element</span><input type="text" data-role="element" /></label>
+          </fieldset>
+        </form>
+      </section>
+
+      <section id="resultat" aria-label="Results">
+        <div class="sorties">
+          <b>Outputs</b>
+          <div class="boutons">
+            <button type="button" class="principal" data-action="exporter-note-pdf">Calculation note (PDF)</button>
+            <button type="button" data-action="exporter-note">Calculation note (HTML)</button>
+            <button type="button" data-action="exporter-coupe">Section (SVG)</button>
+            <button type="button" data-action="exporter-excel">Workbook (Excel)</button>
+            <button type="button" data-action="exporter-resultats">Results (CSV)</button>
+            <button type="button" data-action="enregistrer">Input (JSON)</button>
+            <button type="button" data-action="reinitialiser">Reset</button>
+            <label class="bouton-fichier">
+              Open…
+              <input type="file" accept="application/json,.json" data-role="ouvrir" hidden />
+            </label>
+          </div>
+          <p class="source">The suite’s common note: input, section, factors with their sources, calculation steps and verdicts. Printable as PDF.</p>
+        </div>
+
+        <div class="visuels" aria-label="Section">
+          <div class="outils"><span class="titre">Section</span></div>
+          <div class="dessin" data-role="coupe"></div>
+          <div class="legende"><span>Cross-section: slab at the top, I-section below.</span><span>Plastic neutral axis dashed red.</span></div>
+        </div>
+
+        <div data-role="verdicts"></div>
+        <div data-role="volets"></div>
+      </section>
+    </main>
+    <script type="module" src="../src/main.ts"></script>
+  </body>
+</html>
